@@ -1,0 +1,14 @@
+//Iniciamos el proyecto , esto crea el package donde se puede 
+//revisar las configuraciones del proyecto
+npm inti --y
+
+//Instala el framewor que vamos a utilizar 
+npm install express
+
+//Actualisa nuestros cambios 
+npm install nodemon 
+
+//Crear carpeta views donde almacenaremos nuestras views 
+
+//Render de la pagina   templeate engine
+npm install ejs

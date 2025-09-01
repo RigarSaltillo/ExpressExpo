@@ -1,0 +1,363 @@
+<div id="Mapa" style="display: flex;">
+<script>
+    const proyectoSelect = document.getElementById("proyecto");
+    const lineaSelect = document.getElementById("linea");
+    const contenedor = document.getElementById("Mapa");
+
+    function renderizarEstaciones(estaciones) {
+        console.log("Recivi : ", estaciones);
+        contenedor.innerHTML = ""; // Limpia el contenedor
+
+        estaciones.forEach(estacion => {
+            //Propiedades de editar
+           
+
+            const divEstacion = document.createElement("div");
+            divEstacion.setAttribute("class", "Estacion");
+
+            const dvNombreEstacion = document.createElement("div");
+            dvNombreEstacion.setAttribute("class", "nombreEstacion Centrar");
+
+            const lbNombreEstacion = document.createElement("label");
+            lbNombreEstacion.innerHTML = estacion.NOMBRE_ESTACION;
+            dvNombreEstacion.appendChild(lbNombreEstacion);
+
+            const dvTipoEstacion = document.createElement("div");
+            dvTipoEstacion.setAttribute("class", "tipoEstacion");
+
+            const lblContenido = document.createElement("label");
+            lblContenido.innerHTML = estacion.contenido;
+            dvTipoEstacion.appendChild(lblContenido);
+
+            const dvNumColaboradores= document.createElement("div");
+            dvNumColaboradores.setAttribute("class" ,"numColaboradores")
+
+            const incono=document.createElement("i");
+            incono.classList.add("fa-solid","fa-face-smile");
+
+            dvNumColaboradores.appendChild(incono);
+
+            const dvDatosGenerales = document.createElement("div");
+            dvDatosGenerales.setAttribute("class", "datosGenerales");
+            dvDatosGenerales.appendChild(dvNombreEstacion);
+            dvDatosGenerales.appendChild(dvTipoEstacion);
+            dvDatosGenerales.appendChild(dvNumColaboradores);
+
+            divEstacion.appendChild(dvDatosGenerales);
+
+            //Datos operacion
+            const dvDatosOperacion =document.createElement("div");
+            dvDatosOperacion.setAttribute("class","datosOperacion");
+
+            const dvDatosRenglon = document.createElement("div");
+            dvDatosRenglon.setAttribute("class","datosRenglon");
+            
+            const dvDatosCeldaslblTT= document.createElement("div");
+            dvDatosCeldaslblTT.setAttribute("class","datosCeldas Centrar");
+
+            const lblTackTime =document.createElement("label");
+            lblTackTime.innerHTML = "Tack Time:";
+
+            //Agregamos el  nombre en la celda    
+            dvDatosCeldaslblTT.appendChild(lblTackTime);
+
+
+            const dvDatosCeldasTT=document.createElement("div");
+            dvDatosCeldasTT.setAttribute("class","datosCeldas Centrar");
+
+            const lblDatosTackTime = document.createElement("label");
+            lblDatosTackTime.innerHTML = estacion.TAK_T;
+
+            dvDatosCeldasTT.appendChild(lblDatosTackTime);
+
+            dvDatosRenglon.appendChild(dvDatosCeldaslblTT);
+            dvDatosRenglon.appendChild(dvDatosCeldasTT);
+            dvDatosOperacion.appendChild(dvDatosRenglon)
+
+            //Clicle Time 
+            const dvDatosRenglonCT = document.createElement("div");
+            dvDatosRenglonCT.setAttribute("class","datosRenglon");
+            const dvDTCCT= document.createElement("div");
+            dvDTCCT.setAttribute("class","datosCeldas Centrar");
+            const lblCicleTime =document.createElement("label");
+            lblCicleTime.innerHTML = "Cicle Time:";   
+            dvDTCCT.appendChild(lblCicleTime);
+
+            const dvDTCCTI=document.createElement("div");
+            dvDTCCTI.setAttribute("class","datosCeldas Centrar");
+            const lblDatosCicleTime = document.createElement("label");
+            lblDatosCicleTime.innerHTML = estacion.CICLE_T;
+            dvDTCCTI.appendChild(lblDatosCicleTime);
+
+            dvDatosRenglonCT.appendChild(dvDTCCT);
+            dvDatosRenglonCT.appendChild(dvDTCCTI);
+            dvDatosOperacion.appendChild(dvDatosRenglonCT);
+
+            //Op 1
+            const dvDatosRenglonOP1 = document.createElement("div");
+            dvDatosRenglonOP1.setAttribute("class","datosRenglon");
+            const dvDTCOP1= document.createElement("div");
+            dvDTCOP1.setAttribute("class","datosCeldas Centrar");
+            const lblOP1 =document.createElement("label");
+            lblOP1.innerHTML = "OP 1:";   
+            dvDTCOP1.appendChild(lblOP1);
+
+            const dvDTCOP1I=document.createElement("div");
+            dvDTCOP1I.setAttribute("class","datosCeldas Centrar");
+            const lblOP1I = document.createElement("label");
+            lblOP1I.innerHTML = estacion.OP_1;
+            dvDTCOP1I.appendChild(lblOP1I);
+
+            dvDatosRenglonOP1.appendChild(dvDTCOP1);
+            dvDatosRenglonOP1.appendChild(dvDTCOP1I);
+            dvDatosOperacion.appendChild(dvDatosRenglonOP1);
+
+
+            //Op 2
+            const dvDatosRenglonOP2 = document.createElement("div");
+            dvDatosRenglonOP2.setAttribute("class","datosRenglon");
+            const dvDTCOP2= document.createElement("div");
+            dvDTCOP2.setAttribute("class","datosCeldas Centrar");
+            const lblOP2 =document.createElement("label");
+            lblOP2.innerHTML = "OP2";   
+            dvDTCOP2.appendChild(lblOP2);
+
+            const dvDTOP2I=document.createElement("div");
+            dvDTOP2I.setAttribute("class","datosCeldas Centrar");
+            const lblDatosOP2 = document.createElement("label");
+            lblDatosOP2.innerHTML = estacion.OP_2;
+            dvDTOP2I.appendChild(lblDatosOP2);
+
+            dvDatosRenglonOP2.appendChild(dvDTCOP2);
+            dvDatosRenglonOP2.appendChild(dvDTOP2I);
+            dvDatosOperacion.appendChild(dvDatosRenglonOP2);
+            
+            //Robot 1
+            const dvDatosRenglonRB1 = document.createElement("div");
+            dvDatosRenglonRB1.setAttribute("class","datosRenglon");
+
+            const dvDTRB1= document.createElement("div");
+            dvDTRB1.setAttribute("class","datosCeldas Centrar");
+            const lblRBT1 =document.createElement("label");
+            lblRBT1.innerHTML = "ROBOT 1:";   
+            dvDTRB1.appendChild(lblRBT1);
+
+            const dvDTRBT1I=document.createElement("div");
+            dvDTRBT1I.setAttribute("class","datosCeldas Centrar");
+            const lblDatosRBT1 = document.createElement("label");
+            lblDatosRBT1.innerHTML = estacion.ROBOT_1;
+            dvDTRBT1I.appendChild(lblDatosRBT1);
+
+            dvDatosRenglonRB1.appendChild(dvDTRB1);
+            dvDatosRenglonRB1.appendChild(dvDTRBT1I);
+            dvDatosOperacion.appendChild(dvDatosRenglonRB1);
+
+            //Robot2
+            const dvDatosRenglonRB2 = document.createElement("div");
+            dvDatosRenglonRB2.setAttribute("class","datosRenglon");
+            
+            const dvDTRB2= document.createElement("div");
+            dvDTRB2.setAttribute("class","datosCeldas Centrar");
+            const lblRBT2 =document.createElement("label");
+            lblRBT2.innerHTML = "ROBOT 2:";   
+            dvDTRB2.appendChild(lblRBT2);
+
+            const dvDTRBT2I=document.createElement("div");
+            dvDTRBT2I.setAttribute("class","datosCeldas Centrar");
+            const lblDatosRBT2 = document.createElement("label");
+            lblDatosRBT2.innerHTML = estacion.ROBOT_2;
+            dvDTRBT2I.appendChild(lblDatosRBT2);
+
+            dvDatosRenglonRB2.appendChild(dvDTRB2);
+            dvDatosRenglonRB2.appendChild(dvDTRBT2I);
+            dvDatosOperacion.appendChild(dvDatosRenglonRB2);
+
+            //Mach_T
+            const dvDatosRenglonMT = document.createElement("div");
+            dvDatosRenglonMT.setAttribute("class","datosRenglon");
+            
+            const dvDTMT= document.createElement("div");
+            dvDTMT.setAttribute("class","datosCeldas Centrar");
+            const lblMT =document.createElement("label");
+            lblMT.innerHTML = "Mach_T:";   
+            dvDTMT.appendChild(lblMT);
+
+            const dvDTMTI=document.createElement("div");
+            dvDTMTI.setAttribute("class","datosCeldas Centrar");
+            const lblDatosMT = document.createElement("label");
+            lblDatosMT.innerHTML = estacion.MACH_T;
+            dvDTMTI.appendChild(lblDatosMT);
+
+            dvDatosRenglonMT.appendChild(dvDTMT);
+            dvDatosRenglonMT.appendChild(dvDTMTI);
+            dvDatosOperacion.appendChild(dvDatosRenglonMT);
+
+            //Periodic_W
+            const dvDatosRenglonPW = document.createElement("div");
+            dvDatosRenglonPW.setAttribute("class","datosRenglon");
+            
+            const dvDTPW= document.createElement("div");
+            dvDTPW.setAttribute("class","datosCeldas Centrar");
+            const lblPW =document.createElement("label");
+            lblPW.innerHTML = "Periodic_W:";   
+            dvDTPW.appendChild(lblPW);
+
+            const dvDTPWI=document.createElement("div");
+            dvDTPWI.setAttribute("class","datosCeldas Centrar");
+            const lblDatosPW = document.createElement("label");
+            lblDatosPW.innerHTML = estacion.PERIODIC_W;
+            dvDTPWI.appendChild(lblDatosPW);
+
+            dvDatosRenglonPW.appendChild(dvDTPW);
+            dvDatosRenglonPW.appendChild(dvDTPWI);
+            dvDatosOperacion.appendChild(dvDatosRenglonPW);
+            //Setup
+            const dvDatosRenglonST = document.createElement("div");
+            dvDatosRenglonST.setAttribute("class","datosRenglon");
+            
+            const dvDTST= document.createElement("div");
+            dvDTST.setAttribute("class","datosCeldas Centrar");
+            const lblST =document.createElement("label");
+            lblST.innerHTML = "SET_UP:";   
+            dvDTST.appendChild(lblST);
+
+            const dvDTSTI=document.createElement("div");
+            dvDTSTI.setAttribute("class","datosCeldas Centrar");
+            const lblDatosST = document.createElement("label");
+            lblDatosST.innerHTML = estacion.SET_UP;
+            dvDTSTI.appendChild(lblDatosST);
+
+            dvDatosRenglonST.appendChild(dvDTST);
+            dvDatosRenglonST.appendChild(dvDTSTI);
+            dvDatosOperacion.appendChild(dvDatosRenglonST);
+            //Fluc
+            const dvDatosRenglonF = document.createElement("div");
+            dvDatosRenglonF.setAttribute("class","datosRenglon");
+            
+            const dvF= document.createElement("div");
+            dvF.setAttribute("class","datosCeldas Centrar");
+            const lblF =document.createElement("label");
+            lblF.innerHTML = "FLUC:";   
+            dvF.appendChild(lblF);
+
+            const dvFI=document.createElement("div");
+            dvFI.setAttribute("class","datosCeldas Centrar");
+            const lblDatosF = document.createElement("label");
+            lblDatosF.innerHTML = estacion.FLUC;
+            dvFI.appendChild(lblDatosF);
+
+            dvDatosRenglonF.appendChild(dvF);
+            dvDatosRenglonF.appendChild(dvFI);
+            dvDatosOperacion.appendChild(dvDatosRenglonF);
+            //Ava_T
+            const dvDatosRenglonAT = document.createElement("div");
+            dvDatosRenglonAT.setAttribute("class","datosRenglon");
+            
+            const dvDAT= document.createElement("div");
+            dvDAT.setAttribute("class","datosCeldas Centrar");
+            const lblAT =document.createElement("label");
+            lblAT.innerHTML = "AVA_T:";   
+            dvDAT.appendChild(lblAT);
+
+            const dvDTATI=document.createElement("div");
+            dvDTATI.setAttribute("class","datosCeldas Centrar");
+            const lblDatosAT = document.createElement("label");
+            lblDatosAT.innerHTML = estacion.AVA_T;
+            dvDTATI.appendChild(lblDatosAT);
+
+            dvDatosRenglonAT.appendChild(dvDAT);
+            dvDatosRenglonAT.appendChild(dvDTATI);
+            dvDatosOperacion.appendChild(dvDatosRenglonAT);
+
+            //D_Time
+            const dvDatosRenglonDT = document.createElement("div");
+            dvDatosRenglonDT.setAttribute("class","datosRenglon");
+            
+            const dvDDT= document.createElement("div");
+            dvDDT.setAttribute("class","datosCeldas Centrar");
+            const lblDT =document.createElement("label");
+            lblDT.innerHTML = "D_TIME:";   
+            dvDDT.appendChild(lblDT);
+
+            const dvDTDTI=document.createElement("div");
+            dvDTDTI.setAttribute("class","datosCeldas Centrar");
+            const lblDatosDT = document.createElement("label");
+            lblDatosDT.innerHTML = estacion.D_TIME;
+            dvDTDTI.appendChild(lblDatosDT);
+
+            dvDatosRenglonDT.appendChild(dvDDT);
+            dvDatosRenglonDT.appendChild(dvDTDTI);
+            dvDatosOperacion.appendChild(dvDatosRenglonDT);
+
+            //Avial
+            const dvDatosRenglonA = document.createElement("div");
+            dvDatosRenglonA.setAttribute("class","datosRenglon");
+            
+            const dvDTA= document.createElement("div");
+            dvDTA.setAttribute("class","datosCeldas Centrar");
+            const lblA =document.createElement("label");
+            lblA.innerHTML = "Avial:";   
+            dvDTA.appendChild(lblA);
+
+            const dvDTAI=document.createElement("div");
+            dvDTAI.setAttribute("class","datosCeldas Centrar");
+            const lblDatosA = document.createElement("label");
+            lblDatosA.innerHTML = estacion.AVIAL;
+            dvDTAI.appendChild(lblDatosA);
+
+            dvDatosRenglonA.appendChild(dvDTA);
+            dvDatosRenglonA.appendChild(dvDTAI);
+            dvDatosOperacion.appendChild(dvDatosRenglonA);
+
+            //FTQ
+            const dvDatosRenglonFTQ = document.createElement("div");
+            dvDatosRenglonFTQ.setAttribute("class","datosRenglon");
+            
+            const dvFTQ= document.createElement("div");
+            dvFTQ.setAttribute("class","datosCeldas Centrar");
+            const lblFTQ =document.createElement("label");
+            lblFTQ.innerHTML = "FTQ:";   
+            dvFTQ.appendChild(lblFTQ);
+
+            const dvFTQI=document.createElement("div");
+            dvFTQI.setAttribute("class","datosCeldas Centrar");
+            const lblDatosFTQ = document.createElement("label");
+            lblDatosFTQ.innerHTML = estacion.FTQ;
+            dvFTQI.appendChild(lblDatosFTQ);
+
+            dvDatosRenglonFTQ.appendChild(dvFTQ);
+            dvDatosRenglonFTQ.appendChild(dvFTQI);
+            dvDatosOperacion.appendChild(dvDatosRenglonFTQ);
+
+            //Inst_Cap
+            const dvDatosRenglonIC = document.createElement("div");
+            dvDatosRenglonIC.setAttribute("class","datosRenglon");
+            
+            const dvIC= document.createElement("div");
+            dvIC.setAttribute("class","datosCeldas Centrar");
+            const lblIC =document.createElement("label");
+            lblIC.innerHTML = "Inst_Cap:";   
+            dvIC.appendChild(lblIC);
+
+            const dvICI=document.createElement("div");
+            dvICI.setAttribute("class","datosCeldas Centrar");
+            const lblDatosIC = document.createElement("label");
+            lblDatosIC.innerHTML = estacion.INST_CAP;
+            dvICI.appendChild(lblDatosIC);
+
+            dvDatosRenglonIC.appendChild(dvIC);
+            dvDatosRenglonIC.appendChild(dvICI);
+            dvDatosOperacion.appendChild(dvDatosRenglonIC);
+
+
+            divEstacion.appendChild(dvDatosOperacion);
+
+            contenedor.appendChild(divEstacion);
+            
+        });
+    }
+
+
+</script>
+
+</div>

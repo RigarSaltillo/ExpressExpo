@@ -1,0 +1,102 @@
+<script>
+    function MostrarModalLoguin(){
+    var Modal=new bootstrap.Modal(document.getElementById('ModalLogin'));
+    Modal.show();
+    }
+    
+</script>
+<nav class="navbar navbar-expand-lg navbar-dark mb-1 " style="background-color: #530000">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">Express</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" runat="server" id="ahome" href="/inicio">Inicio</a>
+                </li>
+                <li class="nav-item" id="DivAdmin" >
+                    <a class="nav-link active" aria-current="page"  id="Docentes" href="/Profesores">Docentes</a>
+                </li>
+                <li class="nav-item" id="DivAdmin">
+                    <a class="nav-link active" aria-current="page" id="/Alumnos" href="/Alumnos">Alumnos</a>
+                </li>
+                <li class="nav-item"  id="nviLogin">
+                    <a  class="nav-link" href="#" onclick="MostrarModalLoguin();"><i class="fas fa-user-circle"></i> </a>
+                </li>
+                <li class="nav-item dropdown" >
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                        aria-expanded="false">Dropdown
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="/Administracion">Administración</a></li>
+                        <li><a class="dropdown-item" href="#">Another action</a></li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li><a class="dropdown-item" href="#">Something else here</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item"  id="nviCerrarSesion">
+                    <a class="nav-link active" aria-current="page" runat="server" id="aCerrarSesion">Cerrar Sesión</a>
+                </li>
+            </ul>
+            <div class="d-flex" role="search">
+                <input class="form-control me-2" type="number" placeholder="Numero de Colaborador:" aria-label="Search"
+                    id="inptNumeroEmpleado">
+                <button ID="btnBuscarEmpleado" class="btn btn-outline-success" Text="Buscar">Consultar</button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+
+<div id="ModalLogin" class="modal fade bd-example-modal-lg " tabindex="-1" role="dialog"
+    aria-labelledby="myLargeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="container-fluid">
+                <div class="row main-content bg-success text-center">
+                    <div class="col-md-4 text-center company__info">
+                        <span class="company__logo">
+                            <img src="imagenes/MGnAico.png" width="200px" />
+                        </span>
+                        <h4 class="company_title">Mecanismos</h4>
+                    </div>
+                    <div class="col-md-8 col-xs-12 col-sm-12 login_form ">
+                        <div class="container-fluid">
+                            <div class="row">
+                                <h2>Log In</h2>
+                            </div>
+                            <div class="row">
+                                <div class="row">
+                                    <input runat="server" type="text" name="username" id="username" class="form__input"
+                                        placeholder="Usuario" />
+                                </div>
+                                <div class="row">
+                                    <input runat="server" type="password" name="password" id="password"
+                                        class="form__input" placeholder="Contraseña" />
+                                </div>
+                                <div class="row">
+                                </div>
+                                <div class="row">
+
+                                    <asp:Button runat="server" ID="btnLoginc" Text="Ingresar" class="btn" />
+                                </div>
+                            </div>
+                            <div class="row">
+                                <p>No puedes ingresar? <a href="#">Comunicate con Sistemas</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Footer -->
+            <div class="container-fluid text-center footer">
+            </div>
+        </div>
+    </div>
+</div>
+
