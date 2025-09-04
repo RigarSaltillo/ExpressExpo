@@ -1,0 +1,27 @@
+
+<% if (idAlerta == "1") { %>
+  <div class="alert alert-info alert-dismissible fade show " role="alert" id="1">
+    Saludos 
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+  </div>
+<% } else if (idAlerta == "2") { %>
+  <div class="alert alert-info alert-dismissible fade show" role="alert" id="2">
+    Hola! Aquí de nuevo  
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+  </div>
+<% } else if (idAlerta == "3") { %>
+  <div class="alert alert-info alert-dismissible fade show" role="alert" id="3">
+    ℹ️ Recuerda guardar tus cambios antes de salir.
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+  </div>
+<% } %>
+<script>
+  const idAlert=document.getElementById("<%= idAlerta  %>");
+  if (idAlert){
+    setTimeout(() => {
+     const alertp= bootstrap.Alert.getOrCreateInstance(idAlert);
+     alertp.close();
+    },5000)
+  }
+  
+</script>

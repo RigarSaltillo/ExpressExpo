@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <script src="/js/bootstrap.min.js"></script>
+    <script src="/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+
+    <%- include ('partials/Navbar') %>
+    
+
+     <div class="container">
+    <!-- Incluimos la vista parcial -->
+    <%- include('partials/defaultAlertasRandom', { idAlerta : idAlerta }) %>
+
+     <div class="container mt-4">
+    <h2>Agregar Servicio</h2>
+
+    <form action="/servicios" method="POST">
+      <div class="mb-3">
+        <label for="presupuesto" class="form-label">Presupuesto</label>
+        <input type="number" class="form-control" id="presupuesto" name="presupuesto" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="fecha" class="form-label">Fecha</label>
+        <input type="date" class="form-control" id="fecha" name="fecha" required>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Guardar</button>
+    </form>
+  </div>
+    
+  <div class="container mt-4">
+    <h2>Lista de Servicios</h2>
+
+    <table class="table table-bordered table-striped">
+      <thead>
+        <tr>
+          <th>ID Servicio</th>
+          <th>Presupuesto</th>
+          <th>Fecha</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (servicios.length > 0) { %>
+          <% servicios.forEach(servicio => { %>
+            <tr>
+              <td><%= servicio.idServicio %></td>
+              <td><%= servicio.presupuesto %></td>
+              <td><%= servicio.fecha %></td>
+            </tr>
+          <% }) %>
+        <% } else { %>
+          <tr>
+            <td colspan="3" class="text-center">No hay servicios registrados</td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+
+  </div>
+
+    <footer>
+      <%- include('partials/footer') %>
+    </footer>
+
+</body>
+</html>
